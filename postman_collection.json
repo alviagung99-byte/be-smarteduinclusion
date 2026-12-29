@@ -55,6 +55,16 @@
 			"key": "modul_id",
 			"value": "1",
 			"type": "string"
+		},
+		{
+			"key": "pesan_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "detail_pesan_id",
+			"value": "1",
+			"type": "string"
 		}
 	],
 	"item": [
@@ -1038,6 +1048,139 @@
 								"api",
 								"modul",
 								"{{modul_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Pesan (Orang Tua & Guru)",
+			"item": [
+				{
+					"name": "List Kontak",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/pesan/kontak",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pesan",
+								"kontak"
+							]
+						}
+					}
+				},
+				{
+					"name": "List Ruang Chat (Inbox)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/pesan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pesan"
+							]
+						}
+					}
+				},
+				{
+					"name": "Kirim Pesan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"penerima_id\": 2,\n    \"siswa_id\": 1,\n    \"isi_pesan\": \"Halo Bu/Pak, bagaimana perkembangan belajar anak saya hari ini?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/pesan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pesan"
+							]
+						}
+					}
+				},
+				{
+					"name": "Buka Ruang Chat (Detail Pesan)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/pesan/{{pesan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pesan",
+								"{{pesan_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Hapus Isi Pesan",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/pesan/detail/{{detail_pesan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pesan",
+								"detail",
+								"{{detail_pesan_id}}"
 							]
 						}
 					}

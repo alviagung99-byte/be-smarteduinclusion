@@ -6,6 +6,7 @@ use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\ModulController;
 use App\Http\Controllers\OrangTuaController;
+use App\Http\Controllers\PesanController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\StaffTuController;
 use Illuminate\Support\Facades\Route;
@@ -47,4 +48,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::patch('materi/{materi}', [MateriController::class, 'update']);
         Route::delete('materi/{materi}', [MateriController::class, 'destroy']);
     });
+
+    // KOMUNIKASI ORANG TUA & GURU (PESAN & DETAIL PESAN)
+    Route::get('pesan/kontak', [PesanController::class, 'kontak']);
+    Route::get('pesan', [PesanController::class, 'index']);
+    Route::post('pesan', [PesanController::class, 'store']);
+    Route::get('pesan/{pesan}', [PesanController::class, 'show']);
+    Route::delete('pesan/detail/{detail_pesan}', [PesanController::class, 'destroy']);
 });

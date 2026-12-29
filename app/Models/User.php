@@ -67,4 +67,14 @@ class User extends Authenticatable
     {
         return $this->hasOne(StaffTu::class);
     }
+
+    public function pesanSebagaiOrangTua()
+    {
+        return $this->hasMany(Pesan::class, 'orang_tua_user_id');
+    }
+
+    public function pesanSebagaiGuru()
+    {
+        return $this->hasMany(Pesan::class, 'guru_user_id');
+    }
 }
