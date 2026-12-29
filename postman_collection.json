@@ -1,0 +1,719 @@
+{
+	"info": {
+		"_postman_id": "be-smarteduinclusion-api-v1",
+		"name": "BE SmartEduInclusion API",
+		"description": "Postman Collection untuk autentikasi dan manajemen pengguna (Orang Tua, Guru, Siswa, Staff TU) pada backend SmartEduInclusion.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "orang_tua_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "guru_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "siswa_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "staff_tu_id",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res && res.access_token) {",
+									"    pm.collectionVariables.set('token', res.access_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Me",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orang Tua",
+			"item": [
+				{
+					"name": "List Orang Tua",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orang-tua",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orang-tua"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Orang Tua",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"ortu1@example.com\",\n    \"password\": \"password123\",\n    \"nama_lengkap\": \"Budi Santoso\",\n    \"no_telepon\": \"081234567890\",\n    \"alamat\": \"Jl. Merdeka No. 10, Bandung\",\n    \"pekerjaan\": \"Wiraswasta\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orang-tua",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orang-tua"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Orang Tua",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orang-tua/{{orang_tua_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orang-tua",
+								"{{orang_tua_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Orang Tua",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"ortu1@example.com\",\n    \"password\": \"\",\n    \"nama_lengkap\": \"Budi Santoso Updated\",\n    \"no_telepon\": \"081234567899\",\n    \"alamat\": \"Jl. Asia Afrika No. 5, Bandung\",\n    \"pekerjaan\": \"Karyawan Swasta\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orang-tua/{{orang_tua_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orang-tua",
+								"{{orang_tua_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Orang Tua",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orang-tua/{{orang_tua_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orang-tua",
+								"{{orang_tua_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Guru",
+			"item": [
+				{
+					"name": "List Guru",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/guru",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"guru"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Guru",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"guru1@example.com\",\n    \"password\": \"password123\",\n    \"nip\": \"198501012010011001\",\n    \"nama_lengkap\": \"Siti Aminah\",\n    \"mata_pelajaran\": \"Matematika\",\n    \"no_telepon\": \"081345678901\",\n    \"alamat\": \"Jl. Dago No. 20, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/guru",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"guru"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Guru",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/guru/{{guru_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"guru",
+								"{{guru_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Guru",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"guru1@example.com\",\n    \"password\": \"\",\n    \"nip\": \"198501012010011001\",\n    \"nama_lengkap\": \"Siti Aminah, S.Pd.\",\n    \"mata_pelajaran\": \"Matematika Wajib\",\n    \"no_telepon\": \"081345678909\",\n    \"alamat\": \"Jl. Dago No. 22, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/guru/{{guru_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"guru",
+								"{{guru_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Guru",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/guru/{{guru_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"guru",
+								"{{guru_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Siswa",
+			"item": [
+				{
+					"name": "List Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/siswa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Siswa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"password123\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama\",\n    \"kelas\": \"7A\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Merdeka No. 10, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/siswa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/siswa/{{siswa_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa",
+								"{{siswa_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Siswa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama Updated\",\n    \"kelas\": \"7B\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Asia Afrika No. 5, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/siswa/{{siswa_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa",
+								"{{siswa_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Siswa",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/siswa/{{siswa_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa",
+								"{{siswa_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Staff TU",
+			"item": [
+				{
+					"name": "List Staff TU",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/staff-tu",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"staff-tu"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Staff TU",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"stafftu1@example.com\",\n    \"password\": \"password123\",\n    \"nip\": \"199002022015012002\",\n    \"nama_lengkap\": \"Rina Wijaya\",\n    \"jabatan\": \"Kepala Tata Usaha\",\n    \"no_telepon\": \"081456789012\",\n    \"alamat\": \"Jl. Braga No. 15, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/staff-tu",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"staff-tu"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Staff TU",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/staff-tu/{{staff_tu_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"staff-tu",
+								"{{staff_tu_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Staff TU",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"stafftu1@example.com\",\n    \"password\": \"\",\n    \"nip\": \"199002022015012002\",\n    \"nama_lengkap\": \"Rina Wijaya, S.Sos.\",\n    \"jabatan\": \"Staf Administrasi\",\n    \"no_telepon\": \"081456789099\",\n    \"alamat\": \"Jl. Braga No. 18, Bandung\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/staff-tu/{{staff_tu_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"staff-tu",
+								"{{staff_tu_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Staff TU",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/staff-tu/{{staff_tu_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"staff-tu",
+								"{{staff_tu_id}}"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

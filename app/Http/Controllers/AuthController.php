@@ -24,12 +24,12 @@ class AuthController extends Controller
             'message' => 'Login berhasil!',
             'token_type' => 'Bearer',
             'access_token' => $token,
-            'user' => $user->only(['id', 'name', 'email'])
+            'user' => $user->only(['id', 'name', 'email', 'role'])
         ]);
     }
 
     public function me(Request $request) {
-        return response()->json($request->user()->only(['id', 'name', 'email']));
+        return response()->json($request->user()->only(['id', 'name', 'email', 'role']));
     }
 
     public function logout(Request $request) {
