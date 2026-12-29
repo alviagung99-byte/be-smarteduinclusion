@@ -23,6 +23,7 @@ class UpdateSiswaRequest extends FormRequest
             'nis' => ['sometimes', 'string', 'max:30', Rule::unique('siswa', 'nis')->ignore($siswa->id)],
             'nama_lengkap' => ['sometimes', 'string', 'max:255'],
             'kelas' => ['nullable', 'string', 'max:30'],
+            'level' => ['nullable', 'in:dasar,menengah,lanjut'],
             'tanggal_lahir' => ['nullable', 'date'],
             'jenis_kelamin' => ['nullable', 'in:L,P'],
             'alamat' => ['nullable', 'string'],

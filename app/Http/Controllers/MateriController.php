@@ -6,6 +6,7 @@ use App\Http\Requests\StoreMateriRequest;
 use App\Http\Requests\UpdateMateriRequest;
 use App\Models\Materi;
 use App\Models\Modul;
+use App\Models\Siswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,8 +20,67 @@ class MateriController extends Controller
             $query->where('modul_id', $request->modul_id);
         }
 
+        if ($request->filled('level')) {
+            $query->where('level', $request->level);
+        }
+
         return response()->json([
             'data' => $query->get(),
+        ]);
+    }
+
+    public function adaptif(Request $request)
+    {
+        $user = $request->user();
+
+        if ($user->role === 'siswa') {
+            $siswa = $user->siswa;
+            if (!$siswa) {
+                return response()->json(['message' => 'Data siswa tidak ditemukan.'], 404);
+            }
+            if ($request->filled('siswa_id') && (int) $request->siswa_id !== $siswa->id) {
+                return response()->json(['message' => 'Anda tidak berhak melihat materi siswa lain.'], 403);
+            }
+        } else {
+            $request->validate(['siswa_id' => 'required|exists:siswa,id']);
+            $siswa = Siswa::find($request->siswa_id);
+        }
+
+        if ($user->role === 'orang_tua' && $siswa->orang_tua_id !== $user->orangTua?->id) {
+            return response()->json(['message' => 'Anda tidak berhak melihat materi siswa ini.'], 403);
+        }
+
+        // Jika siswa belum punya level, otomatis diarahkan ke level dasar
+        $levelDigunakan = $siswa->level ?? 'dasar';
+
+        $query = Materi::with('modul:id,guru_id,kode_mapel,nama_modul')
+            ->where('level', $levelDigunakan)
+            ->orderBy('urutan');
+
+        if ($request->filled('modul_id')) {
+            $query->where('modul_id', $request->modul_id);
+        }
+
+        $materi = $query->get();
+
+        // Jika materi untuk level siswa belum tersedia, fallback ke level dasar
+        if ($materi->isEmpty() && $levelDigunakan !== 'dasar') {
+            $levelDigunakan = 'dasar';
+            $fallbackQuery = Materi::with('modul:id,guru_id,kode_mapel,nama_modul')
+                ->where('level', 'dasar')
+                ->orderBy('urutan');
+
+            if ($request->filled('modul_id')) {
+                $fallbackQuery->where('modul_id', $request->modul_id);
+            }
+
+            $materi = $fallbackQuery->get();
+        }
+
+        return response()->json([
+            'level_siswa' => $siswa->level,
+            'level_digunakan' => $levelDigunakan,
+            'data' => $materi,
         ]);
     }
 
@@ -42,6 +102,7 @@ class MateriController extends Controller
             'deskripsi' => $validated['deskripsi'] ?? null,
             'konten' => $validated['konten'] ?? null,
             'urutan' => $validated['urutan'] ?? 1,
+            'level' => $validated['level'] ?? 'dasar',
             'gambar' => $request->hasFile('gambar') ? $request->file('gambar')->store('materi/gambar', 'public') : null,
             'video' => $request->hasFile('video') ? $request->file('video')->store('materi/video', 'public') : null,
             'audio' => $request->hasFile('audio') ? $request->file('audio')->store('materi/audio', 'public') : null,

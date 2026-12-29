@@ -17,6 +17,7 @@ class Materi extends Model
         'deskripsi',
         'konten',
         'urutan',
+        'level',
         'gambar',
         'video',
         'audio',

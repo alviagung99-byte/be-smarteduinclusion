@@ -19,6 +19,7 @@ class UpdateMateriRequest extends FormRequest
             'deskripsi' => ['nullable', 'string'],
             'konten' => ['nullable', 'string'],
             'urutan' => ['nullable', 'integer', 'min:1'],
+            'level' => ['sometimes', 'in:dasar,menengah,lanjut'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'video' => ['nullable', 'file', 'mimes:mp4,webm,mov', 'max:20480'],
             'audio' => ['nullable', 'file', 'mimes:mp3,wav,ogg,m4a', 'max:10240'],

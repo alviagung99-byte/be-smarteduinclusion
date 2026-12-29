@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSiswaRequest;
 use App\Http\Requests\UpdateSiswaRequest;
 use App\Models\Siswa;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class SiswaController extends Controller
@@ -37,6 +38,7 @@ class SiswaController extends Controller
                 'nis' => $validated['nis'],
                 'nama_lengkap' => $validated['nama_lengkap'],
                 'kelas' => $validated['kelas'] ?? null,
+                'level' => $validated['level'] ?? null,
                 'tanggal_lahir' => $validated['tanggal_lahir'] ?? null,
                 'jenis_kelamin' => $validated['jenis_kelamin'] ?? null,
                 'alamat' => $validated['alamat'] ?? null,
@@ -80,6 +82,7 @@ class SiswaController extends Controller
                 'nis' => $validated['nis'] ?? $siswa->nis,
                 'nama_lengkap' => $validated['nama_lengkap'] ?? $siswa->nama_lengkap,
                 'kelas' => array_key_exists('kelas', $validated) ? $validated['kelas'] : $siswa->kelas,
+                'level' => array_key_exists('level', $validated) ? $validated['level'] : $siswa->level,
                 'tanggal_lahir' => array_key_exists('tanggal_lahir', $validated) ? $validated['tanggal_lahir'] : $siswa->tanggal_lahir,
                 'jenis_kelamin' => array_key_exists('jenis_kelamin', $validated) ? $validated['jenis_kelamin'] : $siswa->jenis_kelamin,
                 'alamat' => array_key_exists('alamat', $validated) ? $validated['alamat'] : $siswa->alamat,
@@ -88,6 +91,20 @@ class SiswaController extends Controller
 
         return response()->json([
             'message' => 'Data siswa berhasil diperbarui.',
+            'data' => $siswa->fresh()->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon']),
+        ]);
+    }
+
+    public function updateLevel(Request $request, Siswa $siswa)
+    {
+        $validated = $request->validate([
+            'level' => ['present', 'nullable', 'in:dasar,menengah,lanjut'],
+        ]);
+
+        $siswa->update(['level' => $validated['level']]);
+
+        return response()->json([
+            'message' => 'Level siswa berhasil diperbarui.',
             'data' => $siswa->fresh()->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon']),
         ]);
     }

@@ -33,11 +33,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('modul/{modul}', [ModulController::class, 'show']);
 
     // MATERI (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('materi/adaptif', [MateriController::class, 'adaptif']);
     Route::get('materi', [MateriController::class, 'index']);
     Route::get('materi/{materi}', [MateriController::class, 'show']);
 
-    // MANAJEMEN MODUL & MATERI (HANYA GURU)
+    // MANAJEMEN MODUL, MATERI & LEVEL SISWA (HANYA GURU)
     Route::middleware('guru')->group(function () {
+        Route::patch('siswa/{siswa}/level', [SiswaController::class, 'updateLevel']);
+
         Route::post('modul', [ModulController::class, 'store']);
         Route::put('modul/{modul}', [ModulController::class, 'update']);
         Route::patch('modul/{modul}', [ModulController::class, 'update']);

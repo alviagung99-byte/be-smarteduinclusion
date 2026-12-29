@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "be-smarteduinclusion-api-v1",
 		"name": "BE SmartEduInclusion API",
-		"description": "Postman Collection untuk autentikasi, manajemen pengguna (Orang Tua, Guru, Siswa, Staff TU), manajemen Mata Pelajaran, dan Modul pada backend SmartEduInclusion. Manajemen pengguna & mapel khusus role staff_tu; tambah/ubah/hapus modul khusus role guru.",
+		"description": "Postman Collection untuk autentikasi, manajemen pengguna (Orang Tua, Guru, Siswa, Staff TU), manajemen Mata Pelajaran, Modul, Materi, Materi Adaptif berdasarkan level siswa, dan Pesan pada backend SmartEduInclusion. Manajemen pengguna & mapel khusus role staff_tu; tambah/ubah/hapus modul, materi & ubah level siswa khusus role guru.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"auth": {
@@ -53,6 +53,11 @@
 		},
 		{
 			"key": "modul_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "materi_id",
 			"value": "1",
 			"type": "string"
 		},
@@ -497,7 +502,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"password123\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama\",\n    \"kelas\": \"7A\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Merdeka No. 10, Bandung\"\n}"
+							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"password123\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama\",\n    \"kelas\": \"7A\",\n    \"level\": \"dasar\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Merdeka No. 10, Bandung\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/siswa",
@@ -553,7 +558,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama Updated\",\n    \"kelas\": \"7B\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Asia Afrika No. 5, Bandung\"\n}"
+							"raw": "{\n    \"email\": \"siswa1@example.com\",\n    \"password\": \"\",\n    \"orang_tua_id\": 1,\n    \"nis\": \"20260001\",\n    \"nama_lengkap\": \"Andi Pratama Updated\",\n    \"kelas\": \"7B\",\n    \"level\": \"menengah\",\n    \"tanggal_lahir\": \"2013-05-14\",\n    \"jenis_kelamin\": \"L\",\n    \"alamat\": \"Jl. Asia Afrika No. 5, Bandung\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/siswa/{{siswa_id}}",
@@ -566,6 +571,41 @@
 								"{{siswa_id}}"
 							]
 						}
+					}
+				},
+				{
+					"name": "Update Level Siswa (Guru)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"level\": \"menengah\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/siswa/{{siswa_id}}/level",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"siswa",
+								"{{siswa_id}}",
+								"level"
+							]
+						},
+						"description": "Khusus role guru. Nilai level: dasar, menengah, lanjut, atau null (jika null, materi adaptif otomatis kembali ke level dasar)."
 					}
 				},
 				{
@@ -1048,6 +1088,321 @@
 								"api",
 								"modul",
 								"{{modul_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Materi",
+			"item": [
+				{
+					"name": "List Materi",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/materi",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi"
+							],
+							"query": [
+								{
+									"key": "modul_id",
+									"value": "{{modul_id}}",
+									"description": "Opsional: filter berdasarkan modul",
+									"disabled": true
+								},
+								{
+									"key": "level",
+									"value": "dasar",
+									"description": "Opsional: dasar, menengah, atau lanjut",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Materi Adaptif (Siswa Login)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/materi/adaptif",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi",
+								"adaptif"
+							],
+							"query": [
+								{
+									"key": "modul_id",
+									"value": "{{modul_id}}",
+									"description": "Opsional: filter materi adaptif berdasarkan modul",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Otomatis mengambil materi sesuai level siswa yang sedang login. Jika level belum ada atau materi level siswa belum tersedia, otomatis diarahkan ke level dasar."
+					}
+				},
+				{
+					"name": "Materi Adaptif (By Siswa ID)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/materi/adaptif?siswa_id={{siswa_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi",
+								"adaptif"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"description": "Wajib untuk role guru, staff_tu, dan orang_tua (hanya anak sendiri)"
+								},
+								{
+									"key": "modul_id",
+									"value": "{{modul_id}}",
+									"description": "Opsional: filter materi adaptif berdasarkan modul",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Untuk guru, staff_tu, dan orang_tua (khusus anaknya sendiri). Jika level siswa null atau materi level siswa belum tersedia, otomatis diarahkan ke level dasar."
+					}
+				},
+				{
+					"name": "Create Materi",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "modul_id",
+									"value": "{{modul_id}}",
+									"type": "text"
+								},
+								{
+									"key": "judul",
+									"value": "Pengenalan Penjumlahan",
+									"type": "text"
+								},
+								{
+									"key": "deskripsi",
+									"value": "Materi penjumlahan untuk tingkat dasar.",
+									"type": "text"
+								},
+								{
+									"key": "konten",
+									"value": "Contoh: 1 + 1 = 2.",
+									"type": "text"
+								},
+								{
+									"key": "urutan",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "level",
+									"value": "dasar",
+									"description": "dasar, menengah, atau lanjut (default: dasar)",
+									"type": "text"
+								},
+								{
+									"key": "gambar",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "video",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "audio",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/materi",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Materi",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/materi/{{materi_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi",
+								"{{materi_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Materi",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "_method",
+									"value": "PUT",
+									"type": "text"
+								},
+								{
+									"key": "modul_id",
+									"value": "{{modul_id}}",
+									"type": "text"
+								},
+								{
+									"key": "judul",
+									"value": "Pengenalan Penjumlahan (Revisi)",
+									"type": "text"
+								},
+								{
+									"key": "deskripsi",
+									"value": "Materi penjumlahan untuk tingkat menengah.",
+									"type": "text"
+								},
+								{
+									"key": "konten",
+									"value": "Contoh: 12 + 15 = 27.",
+									"type": "text"
+								},
+								{
+									"key": "urutan",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "level",
+									"value": "menengah",
+									"description": "dasar, menengah, atau lanjut",
+									"type": "text"
+								},
+								{
+									"key": "gambar",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "video",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "audio",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/materi/{{materi_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi",
+								"{{materi_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Materi",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/materi/{{materi_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"materi",
+								"{{materi_id}}"
 							]
 						}
 					}

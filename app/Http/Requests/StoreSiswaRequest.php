@@ -20,6 +20,7 @@ class StoreSiswaRequest extends FormRequest
             'nis' => ['required', 'string', 'max:30', 'unique:siswa,nis'],
             'nama_lengkap' => ['required', 'string', 'max:255'],
             'kelas' => ['nullable', 'string', 'max:30'],
+            'level' => ['nullable', 'in:dasar,menengah,lanjut'],
             'tanggal_lahir' => ['nullable', 'date'],
             'jenis_kelamin' => ['nullable', 'in:L,P'],
             'alamat' => ['nullable', 'string'],
