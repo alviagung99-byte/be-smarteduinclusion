@@ -28,4 +28,9 @@ class Guru extends Model
     {
         return $this->hasMany(Modul::class);
     }
+
+    public function kelasWali()
+    {
+        return $this->hasMany(Kelas::class, 'wali_kelas_id');
+    }
 }

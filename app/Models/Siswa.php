@@ -14,9 +14,9 @@ class Siswa extends Model
     protected $fillable = [
         'user_id',
         'orang_tua_id',
+        'kelas_id',
         'nis',
         'nama_lengkap',
-        'kelas',
         'level',
         'tanggal_lahir',
         'jenis_kelamin',
@@ -38,5 +38,10 @@ class Siswa extends Model
     public function orangTua()
     {
         return $this->belongsTo(OrangTua::class);
+    }
+
+    public function dataKelas()
+    {
+        return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 }

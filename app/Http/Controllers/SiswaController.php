@@ -13,7 +13,7 @@ class SiswaController extends Controller
 {
     public function index()
     {
-        $data = Siswa::with(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon'])->get();
+        $data = Siswa::with(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon', 'dataKelas:id,nama_kelas,tingkat,tahun_ajaran'])->get();
 
         return response()->json([
             'data' => $data,
@@ -35,9 +35,9 @@ class SiswaController extends Controller
             return Siswa::create([
                 'user_id' => $user->id,
                 'orang_tua_id' => $validated['orang_tua_id'] ?? null,
+                'kelas_id' => $validated['kelas_id'] ?? null,
                 'nis' => $validated['nis'],
                 'nama_lengkap' => $validated['nama_lengkap'],
-                'kelas' => $validated['kelas'] ?? null,
                 'level' => $validated['level'] ?? null,
                 'tanggal_lahir' => $validated['tanggal_lahir'] ?? null,
                 'jenis_kelamin' => $validated['jenis_kelamin'] ?? null,
@@ -47,14 +47,14 @@ class SiswaController extends Controller
 
         return response()->json([
             'message' => 'Data siswa berhasil ditambahkan.',
-            'data' => $siswa->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon']),
+            'data' => $siswa->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon', 'dataKelas:id,nama_kelas,tingkat,tahun_ajaran']),
         ], 201);
     }
 
     public function show(Siswa $siswa)
     {
         return response()->json([
-            'data' => $siswa->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon']),
+            'data' => $siswa->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon', 'dataKelas:id,nama_kelas,tingkat,tahun_ajaran']),
         ]);
     }
 
@@ -79,9 +79,9 @@ class SiswaController extends Controller
 
             $siswa->update([
                 'orang_tua_id' => array_key_exists('orang_tua_id', $validated) ? $validated['orang_tua_id'] : $siswa->orang_tua_id,
+                'kelas_id' => array_key_exists('kelas_id', $validated) ? $validated['kelas_id'] : $siswa->kelas_id,
                 'nis' => $validated['nis'] ?? $siswa->nis,
                 'nama_lengkap' => $validated['nama_lengkap'] ?? $siswa->nama_lengkap,
-                'kelas' => array_key_exists('kelas', $validated) ? $validated['kelas'] : $siswa->kelas,
                 'level' => array_key_exists('level', $validated) ? $validated['level'] : $siswa->level,
                 'tanggal_lahir' => array_key_exists('tanggal_lahir', $validated) ? $validated['tanggal_lahir'] : $siswa->tanggal_lahir,
                 'jenis_kelamin' => array_key_exists('jenis_kelamin', $validated) ? $validated['jenis_kelamin'] : $siswa->jenis_kelamin,
@@ -91,7 +91,7 @@ class SiswaController extends Controller
 
         return response()->json([
             'message' => 'Data siswa berhasil diperbarui.',
-            'data' => $siswa->fresh()->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon']),
+            'data' => $siswa->fresh()->load(['user:id,name,email,role', 'orangTua:id,nama_lengkap,no_telepon', 'dataKelas:id,nama_kelas,tingkat,tahun_ajaran']),
         ]);
     }
 

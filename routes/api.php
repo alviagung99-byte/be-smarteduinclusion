@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GuruController;
+use App\Http\Controllers\KelasController;
 use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\ModulController;
@@ -26,7 +27,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('siswa', SiswaController::class);
         Route::apiResource('staff-tu', StaffTuController::class)->parameters(['staff-tu' => 'staff_tu']);
         Route::apiResource('mata-pelajaran', MataPelajaranController::class)->parameters(['mata-pelajaran' => 'mata_pelajaran']);
+
+        Route::post('kelas', [KelasController::class, 'store']);
+        Route::put('kelas/{kelas}', [KelasController::class, 'update']);
+        Route::patch('kelas/{kelas}', [KelasController::class, 'update']);
+        Route::delete('kelas/{kelas}', [KelasController::class, 'destroy']);
+        Route::post('kelas/{kelas}/siswa', [KelasController::class, 'tambahSiswa']);
+        Route::delete('kelas/{kelas}/siswa/{siswa}', [KelasController::class, 'hapusSiswa']);
     });
+
+    // KELAS (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('kelas', [KelasController::class, 'index']);
+    Route::get('kelas/{kelas}', [KelasController::class, 'show']);
 
     // MODUL (SEMUA USER LOGIN BISA MELIHAT)
     Route::get('modul', [ModulController::class, 'index']);

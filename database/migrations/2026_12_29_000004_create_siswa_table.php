@@ -17,7 +17,6 @@ return new class extends Migration
             $table->foreignId('orang_tua_id')->nullable()->constrained('orang_tua')->nullOnDelete();
             $table->string('nis', 30)->unique();
             $table->string('nama_lengkap');
-            $table->string('kelas', 30)->nullable();
             $table->date('tanggal_lahir')->nullable();
             $table->enum('jenis_kelamin', ['L', 'P'])->nullable();
             $table->text('alamat')->nullable();
