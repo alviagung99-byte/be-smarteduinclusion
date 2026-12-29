@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('siswa', function (Blueprint $table) {
             $table->enum('level', ['dasar', 'menengah', 'lanjut'])
                 ->nullable()
-                ->after('kelas');
+                ->after('jenis_kelamin');
         });
     }
 
