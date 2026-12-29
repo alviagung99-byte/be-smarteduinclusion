@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureGuru;
 use App\Http\Middleware\EnsureStaffTu;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn() => null);
         $middleware->alias([
             'staff_tu' => EnsureStaffTu::class,
+            'guru' => EnsureGuru::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

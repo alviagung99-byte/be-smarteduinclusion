@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "be-smarteduinclusion-api-v1",
 		"name": "BE SmartEduInclusion API",
-		"description": "Postman Collection untuk autentikasi dan manajemen pengguna (Orang Tua, Guru, Siswa, Staff TU) pada backend SmartEduInclusion.",
+		"description": "Postman Collection untuk autentikasi, manajemen pengguna (Orang Tua, Guru, Siswa, Staff TU), manajemen Mata Pelajaran, dan Modul pada backend SmartEduInclusion. Manajemen pengguna & mapel khusus role staff_tu; tambah/ubah/hapus modul khusus role guru.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"auth": {
@@ -43,6 +43,16 @@
 		},
 		{
 			"key": "staff_tu_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "kode_mapel",
+			"value": "MTK01",
+			"type": "string"
+		},
+		{
+			"key": "modul_id",
 			"value": "1",
 			"type": "string"
 		}
@@ -709,6 +719,325 @@
 								"api",
 								"staff-tu",
 								"{{staff_tu_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Mata Pelajaran",
+			"item": [
+				{
+					"name": "List Mata Pelajaran",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/mata-pelajaran",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"mata-pelajaran"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Mata Pelajaran",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"kode_mapel\": \"MTK01\",\n    \"nama_mapel\": \"Matematika\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/mata-pelajaran",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"mata-pelajaran"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Mata Pelajaran",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/mata-pelajaran/{{kode_mapel}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"mata-pelajaran",
+								"{{kode_mapel}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Mata Pelajaran",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"kode_mapel\": \"MTK01\",\n    \"nama_mapel\": \"Matematika Wajib\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/mata-pelajaran/{{kode_mapel}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"mata-pelajaran",
+								"{{kode_mapel}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Mata Pelajaran",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/mata-pelajaran/{{kode_mapel}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"mata-pelajaran",
+								"{{kode_mapel}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Modul",
+			"item": [
+				{
+					"name": "List Modul",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/modul",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"modul"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Modul",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "kode_mapel",
+									"value": "MTK01",
+									"type": "text"
+								},
+								{
+									"key": "nama_modul",
+									"value": "Modul Matematika Dasar",
+									"type": "text"
+								},
+								{
+									"key": "deskripsi",
+									"value": "Pengenalan penjumlahan dan pengurangan.",
+									"type": "text"
+								},
+								{
+									"key": "gambar",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/modul",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"modul"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Modul",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/modul/{{modul_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"modul",
+								"{{modul_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Modul",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "_method",
+									"value": "PUT",
+									"type": "text"
+								},
+								{
+									"key": "kode_mapel",
+									"value": "MTK01",
+									"type": "text"
+								},
+								{
+									"key": "nama_modul",
+									"value": "Modul Matematika Dasar (Revisi)",
+									"type": "text"
+								},
+								{
+									"key": "deskripsi",
+									"value": "Pengenalan penjumlahan, pengurangan, dan perkalian.",
+									"type": "text"
+								},
+								{
+									"key": "gambar",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/modul/{{modul_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"modul",
+								"{{modul_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Modul",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/modul/{{modul_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"modul",
+								"{{modul_id}}"
 							]
 						}
 					}

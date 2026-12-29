@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GuruController;
+use App\Http\Controllers\MataPelajaranController;
+use App\Http\Controllers\MateriController;
+use App\Http\Controllers\ModulController;
 use App\Http\Controllers\OrangTuaController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\StaffTuController;
@@ -21,5 +24,27 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('guru', GuruController::class);
         Route::apiResource('siswa', SiswaController::class);
         Route::apiResource('staff-tu', StaffTuController::class)->parameters(['staff-tu' => 'staff_tu']);
+        Route::apiResource('mata-pelajaran', MataPelajaranController::class)->parameters(['mata-pelajaran' => 'mata_pelajaran']);
+    });
+
+    // MODUL (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('modul', [ModulController::class, 'index']);
+    Route::get('modul/{modul}', [ModulController::class, 'show']);
+
+    // MATERI (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('materi', [MateriController::class, 'index']);
+    Route::get('materi/{materi}', [MateriController::class, 'show']);
+
+    // MANAJEMEN MODUL & MATERI (HANYA GURU)
+    Route::middleware('guru')->group(function () {
+        Route::post('modul', [ModulController::class, 'store']);
+        Route::put('modul/{modul}', [ModulController::class, 'update']);
+        Route::patch('modul/{modul}', [ModulController::class, 'update']);
+        Route::delete('modul/{modul}', [ModulController::class, 'destroy']);
+
+        Route::post('materi', [MateriController::class, 'store']);
+        Route::put('materi/{materi}', [MateriController::class, 'update']);
+        Route::patch('materi/{materi}', [MateriController::class, 'update']);
+        Route::delete('materi/{materi}', [MateriController::class, 'destroy']);
     });
 });

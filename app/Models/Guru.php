@@ -23,4 +23,9 @@ class Guru extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function modul()
+    {
+        return $this->hasMany(Modul::class);
+    }
 }
