@@ -21,6 +21,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
         'password',
     ];
 
@@ -45,5 +46,35 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function orangTua()
+    {
+        return $this->hasOne(OrangTua::class);
+    }
+
+    public function guru()
+    {
+        return $this->hasOne(Guru::class);
+    }
+
+    public function siswa()
+    {
+        return $this->hasOne(Siswa::class);
+    }
+
+    public function staffTu()
+    {
+        return $this->hasOne(StaffTu::class);
+    }
+
+    public function pesanSebagaiOrangTua()
+    {
+        return $this->hasMany(Pesan::class, 'orang_tua_user_id');
+    }
+
+    public function pesanSebagaiGuru()
+    {
+        return $this->hasMany(Pesan::class, 'guru_user_id');
     }
 }

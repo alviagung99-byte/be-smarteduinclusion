@@ -1,7 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\GuruController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\MataPelajaranController;
+use App\Http\Controllers\MateriController;
+use App\Http\Controllers\ModulController;
+use App\Http\Controllers\OrangTuaController;
+use App\Http\Controllers\PesanController;
+use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\StaffTuController;
 use Illuminate\Support\Facades\Route;
 
 // ROUTE AUTENTIKASI
@@ -11,4 +19,55 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    // MANAJEMEN PENGGUNA (HANYA STAFF TU)
+    Route::middleware('staff_tu')->group(function () {
+        Route::apiResource('orang-tua', OrangTuaController::class)->parameters(['orang-tua' => 'orang_tua']);
+        Route::apiResource('guru', GuruController::class);
+        Route::apiResource('siswa', SiswaController::class);
+        Route::apiResource('staff-tu', StaffTuController::class)->parameters(['staff-tu' => 'staff_tu']);
+        Route::apiResource('mata-pelajaran', MataPelajaranController::class)->parameters(['mata-pelajaran' => 'mata_pelajaran']);
+
+        Route::post('kelas', [KelasController::class, 'store']);
+        Route::put('kelas/{kelas}', [KelasController::class, 'update']);
+        Route::patch('kelas/{kelas}', [KelasController::class, 'update']);
+        Route::delete('kelas/{kelas}', [KelasController::class, 'destroy']);
+        Route::post('kelas/{kelas}/siswa', [KelasController::class, 'tambahSiswa']);
+        Route::delete('kelas/{kelas}/siswa/{siswa}', [KelasController::class, 'hapusSiswa']);
+    });
+
+    // KELAS (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('kelas', [KelasController::class, 'index']);
+    Route::get('kelas/{kelas}', [KelasController::class, 'show']);
+
+    // MODUL (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('modul', [ModulController::class, 'index']);
+    Route::get('modul/{modul}', [ModulController::class, 'show']);
+
+    // MATERI (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('materi/adaptif', [MateriController::class, 'adaptif']);
+    Route::get('materi', [MateriController::class, 'index']);
+    Route::get('materi/{materi}', [MateriController::class, 'show']);
+
+    // MANAJEMEN MODUL, MATERI & LEVEL SISWA (HANYA GURU)
+    Route::middleware('guru')->group(function () {
+        Route::patch('siswa/{siswa}/level', [SiswaController::class, 'updateLevel']);
+
+        Route::post('modul', [ModulController::class, 'store']);
+        Route::put('modul/{modul}', [ModulController::class, 'update']);
+        Route::patch('modul/{modul}', [ModulController::class, 'update']);
+        Route::delete('modul/{modul}', [ModulController::class, 'destroy']);
+
+        Route::post('materi', [MateriController::class, 'store']);
+        Route::put('materi/{materi}', [MateriController::class, 'update']);
+        Route::patch('materi/{materi}', [MateriController::class, 'update']);
+        Route::delete('materi/{materi}', [MateriController::class, 'destroy']);
+    });
+
+    // KOMUNIKASI ORANG TUA & GURU (PESAN & DETAIL PESAN)
+    Route::get('pesan/kontak', [PesanController::class, 'kontak']);
+    Route::get('pesan', [PesanController::class, 'index']);
+    Route::post('pesan', [PesanController::class, 'store']);
+    Route::get('pesan/{pesan}', [PesanController::class, 'show']);
+    Route::delete('pesan/detail/{detail_pesan}', [PesanController::class, 'destroy']);
 });
