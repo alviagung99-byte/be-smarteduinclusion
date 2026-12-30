@@ -18,6 +18,7 @@ class Siswa extends Model
         'nis',
         'nama_lengkap',
         'level',
+        'total_poin_gamifikasi',
         'tanggal_lahir',
         'jenis_kelamin',
         'alamat',
@@ -27,6 +28,7 @@ class Siswa extends Model
     {
         return [
             'tanggal_lahir' => 'date',
+            'total_poin_gamifikasi' => 'integer',
         ];
     }
 
@@ -48,5 +50,25 @@ class Siswa extends Model
     public function hasilLatihan()
     {
         return $this->hasMany(HasilLatihan::class);
+    }
+
+    public function badgeSiswa()
+    {
+        return $this->hasMany(BadgeSiswa::class);
+    }
+
+    public function progresGamifikasi()
+    {
+        return $this->hasMany(ProgresGamifikasiSiswa::class);
+    }
+
+    public function riwayatPermainan()
+    {
+        return $this->hasMany(RiwayatPermainan::class);
+    }
+
+    public function riwayatPoin()
+    {
+        return $this->hasMany(RiwayatPoinSiswa::class);
     }
 }

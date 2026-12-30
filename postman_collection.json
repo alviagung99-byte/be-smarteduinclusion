@@ -77,6 +77,21 @@
 			"type": "string"
 		},
 		{
+			"key": "aktivitas_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "tantangan_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "badge_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
 			"key": "pesan_id",
 			"value": "1",
 			"type": "string"
@@ -2029,6 +2044,771 @@
 								"api",
 								"hasil-latihan",
 								"{{hasil_latihan_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Gamifikasi - Aktivitas",
+			"item": [
+				{
+					"name": "List Aktivitas Gamifikasi",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas"
+							],
+							"query": [
+								{
+									"key": "jenis",
+									"value": "matching_mission",
+									"disabled": true
+								},
+								{
+									"key": "tingkat_kesulitan",
+									"value": "dasar",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Aktivitas Gamifikasi",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas/{{aktivitas_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas",
+								"{{aktivitas_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Aktivitas Gamifikasi (Guru)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"jenis\": \"matching_mission\",\n    \"nama\": \"Matching Mission\",\n    \"deskripsi\": \"Mencocokkan gambar, huruf, angka, atau objek.\",\n    \"tingkat_kesulitan\": \"dasar\",\n    \"is_aktif\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Aktivitas Gamifikasi (Guru)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Matching Mission Seru\",\n    \"tingkat_kesulitan\": \"menengah\",\n    \"is_aktif\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas/{{aktivitas_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas",
+								"{{aktivitas_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Atur Tingkat Kesulitan Aktivitas (Guru)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tingkat_kesulitan\": \"menengah\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas/{{aktivitas_id}}/kesulitan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas",
+								"{{aktivitas_id}}",
+								"kesulitan"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Aktivitas Gamifikasi (Guru)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/aktivitas/{{aktivitas_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"aktivitas",
+								"{{aktivitas_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Gamifikasi - Tantangan",
+			"item": [
+				{
+					"name": "List Tantangan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan"
+							],
+							"query": [
+								{
+									"key": "aktivitas_gamifikasi_id",
+									"value": "{{aktivitas_id}}",
+									"disabled": true
+								},
+								{
+									"key": "tingkat_kesulitan",
+									"value": "dasar",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Rekomendasi Tantangan Adaptif (Siswa)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan/rekomendasi?aktivitas_gamifikasi_id={{aktivitas_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan",
+								"rekomendasi"
+							],
+							"query": [
+								{
+									"key": "aktivitas_gamifikasi_id",
+									"value": "{{aktivitas_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Tantangan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan/{{tantangan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan",
+								"{{tantangan_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Tantangan (Guru)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"aktivitas_gamifikasi_id\": {{aktivitas_id}},\n    \"judul\": \"Cocokkan Hewan dan Suaranya\",\n    \"instruksi\": \"Pasangkan hewan dengan suaranya.\",\n    \"tingkat_kesulitan\": \"dasar\",\n    \"data_soal\": {\n        \"kiri\": [\"kucing\", \"anjing\"],\n        \"kanan\": [\"meong\", \"guk\", \"kwek\"]\n    },\n    \"jawaban_benar\": {\n        \"kucing\": \"meong\",\n        \"anjing\": \"guk\"\n    },\n    \"poin_dasar\": 20,\n    \"urutan\": 2,\n    \"is_aktif\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Tantangan (Guru)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"judul\": \"Cocokkan Buah dan Warna (Revisi)\",\n    \"poin_dasar\": 30\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan/{{tantangan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan",
+								"{{tantangan_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Tantangan (Guru)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan/{{tantangan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan",
+								"{{tantangan_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Gamifikasi - Badge",
+			"item": [
+				{
+					"name": "List Badge",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge"
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Badge",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge/{{badge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge",
+								"{{badge_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Badge (Guru)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Rajin Bermain\",\n    \"deskripsi\": \"Menyelesaikan 5 tantangan gamifikasi.\",\n    \"ikon\": \"medal\",\n    \"syarat_jenis\": \"jumlah_selesai\",\n    \"syarat_nilai\": 5,\n    \"poin_bonus\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Badge (Guru)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"poin_bonus\": 25\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge/{{badge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge",
+								"{{badge_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Badge (Guru)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge/{{badge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge",
+								"{{badge_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Gamifikasi - Permainan & Progres Siswa",
+			"item": [
+				{
+					"name": "Kerjakan Tantangan (Siswa)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"jawaban\": {\n        \"apel\": \"merah\",\n        \"pisang\": \"kuning\"\n    },\n    \"durasi_detik\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/tantangan/{{tantangan_id}}/kerjakan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"tantangan",
+								"{{tantangan_id}}",
+								"kerjakan"
+							]
+						}
+					}
+				},
+				{
+					"name": "Ringkasan Gamifikasi Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/ringkasan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"ringkasan"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"description": "Wajib jika login sebagai guru/orang_tua/staff_tu",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Progres Gamifikasi Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/progres",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"progres"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Riwayat Permainan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/riwayat-permainan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"riwayat-permainan"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Riwayat Poin Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/riwayat-poin",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"riwayat-poin"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Badge Diraih Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/gamifikasi/badge-siswa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gamifikasi",
+								"badge-siswa"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"description": "Wajib jika login sebagai guru/orang_tua/staff_tu",
+									"disabled": true
+								}
 							]
 						}
 					}

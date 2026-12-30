@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AktivitasGamifikasiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BadgeController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\KelasController;
 use App\Http\Controllers\LatihanSoalController;
@@ -9,9 +11,11 @@ use App\Http\Controllers\MateriController;
 use App\Http\Controllers\ModulController;
 use App\Http\Controllers\OrangTuaController;
 use App\Http\Controllers\PengerjaanLatihanController;
+use App\Http\Controllers\PermainanGamifikasiController;
 use App\Http\Controllers\PesanController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\StaffTuController;
+use App\Http\Controllers\TantanganGamifikasiController;
 use Illuminate\Support\Facades\Route;
 
 // ROUTE AUTENTIKASI
@@ -60,6 +64,21 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('hasil-latihan', [PengerjaanLatihanController::class, 'index']);
     Route::get('hasil-latihan/{hasil_latihan}', [PengerjaanLatihanController::class, 'show']);
 
+    // GAMIFIKASI (SEMUA USER LOGIN BISA MELIHAT & SISWA BISA BERMAIN)
+    Route::get('gamifikasi/aktivitas', [AktivitasGamifikasiController::class, 'index']);
+    Route::get('gamifikasi/aktivitas/{aktivitas}', [AktivitasGamifikasiController::class, 'show']);
+    Route::get('gamifikasi/tantangan/rekomendasi', [TantanganGamifikasiController::class, 'rekomendasi']);
+    Route::get('gamifikasi/tantangan', [TantanganGamifikasiController::class, 'index']);
+    Route::get('gamifikasi/tantangan/{tantangan}', [TantanganGamifikasiController::class, 'show']);
+    Route::post('gamifikasi/tantangan/{tantangan}/kerjakan', [PermainanGamifikasiController::class, 'kerjakan']);
+    Route::get('gamifikasi/badge', [BadgeController::class, 'index']);
+    Route::get('gamifikasi/badge/{badge}', [BadgeController::class, 'show']);
+    Route::get('gamifikasi/ringkasan', [PermainanGamifikasiController::class, 'ringkasan']);
+    Route::get('gamifikasi/progres', [PermainanGamifikasiController::class, 'progres']);
+    Route::get('gamifikasi/riwayat-permainan', [PermainanGamifikasiController::class, 'riwayatPermainan']);
+    Route::get('gamifikasi/riwayat-poin', [PermainanGamifikasiController::class, 'riwayatPoin']);
+    Route::get('gamifikasi/badge-siswa', [PermainanGamifikasiController::class, 'badgeSiswa']);
+
     // MANAJEMEN MODUL, MATERI & LEVEL SISWA (HANYA GURU)
     Route::middleware('guru')->group(function () {
         Route::patch('siswa/{siswa}/level', [SiswaController::class, 'updateLevel']);
@@ -78,6 +97,23 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'update']);
         Route::patch('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'update']);
         Route::delete('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'destroy']);
+
+        // MANAJEMEN GAMIFIKASI (HANYA GURU)
+        Route::post('gamifikasi/aktivitas', [AktivitasGamifikasiController::class, 'store']);
+        Route::put('gamifikasi/aktivitas/{aktivitas}', [AktivitasGamifikasiController::class, 'update']);
+        Route::patch('gamifikasi/aktivitas/{aktivitas}', [AktivitasGamifikasiController::class, 'update']);
+        Route::patch('gamifikasi/aktivitas/{aktivitas}/kesulitan', [AktivitasGamifikasiController::class, 'updateKesulitan']);
+        Route::delete('gamifikasi/aktivitas/{aktivitas}', [AktivitasGamifikasiController::class, 'destroy']);
+
+        Route::post('gamifikasi/tantangan', [TantanganGamifikasiController::class, 'store']);
+        Route::put('gamifikasi/tantangan/{tantangan}', [TantanganGamifikasiController::class, 'update']);
+        Route::patch('gamifikasi/tantangan/{tantangan}', [TantanganGamifikasiController::class, 'update']);
+        Route::delete('gamifikasi/tantangan/{tantangan}', [TantanganGamifikasiController::class, 'destroy']);
+
+        Route::post('gamifikasi/badge', [BadgeController::class, 'store']);
+        Route::put('gamifikasi/badge/{badge}', [BadgeController::class, 'update']);
+        Route::patch('gamifikasi/badge/{badge}', [BadgeController::class, 'update']);
+        Route::delete('gamifikasi/badge/{badge}', [BadgeController::class, 'destroy']);
     });
 
     // KOMUNIKASI ORANG TUA & GURU (PESAN & DETAIL PESAN)

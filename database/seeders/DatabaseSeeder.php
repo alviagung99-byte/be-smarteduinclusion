@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\AktivitasGamifikasi;
+use App\Models\Badge;
 use App\Models\DetailPesan;
 use App\Models\Guru;
 use App\Models\HasilLatihan;
@@ -15,7 +17,9 @@ use App\Models\OrangTua;
 use App\Models\Pesan;
 use App\Models\Siswa;
 use App\Models\StaffTu;
+use App\Models\TantanganGamifikasi;
 use App\Models\User;
+use App\Services\GamifikasiService;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -343,6 +347,159 @@ class DatabaseSeeder extends Seeder
                 'isi_pesan' => 'Selamat pagi Pak Ahmad, Ani sudah mulai lancar berhitung penjumlahan 1 sampai 5.',
                 'sudah_dibaca' => false,
             ]);
+        }
+
+        // 12. GAMIFIKASI: 6 AKTIVITAS, TANTANGAN, BADGE & PROGRES
+        $daftarAktivitas = [
+            [
+                'jenis' => 'matching_mission',
+                'nama' => 'Matching Mission',
+                'deskripsi' => 'Mencocokkan gambar, huruf, angka, atau objek.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Cocokkan Buah dan Warna',
+                'instruksi' => 'Pasangkan nama buah dengan warnanya yang tepat.',
+                'data_soal' => [
+                    'kiri' => ['apel', 'pisang'],
+                    'kanan' => ['merah', 'kuning', 'biru'],
+                ],
+                'jawaban_benar' => ['apel' => 'merah', 'pisang' => 'kuning'],
+            ],
+            [
+                'jenis' => 'counting_adventure',
+                'nama' => 'Counting Adventure',
+                'deskripsi' => 'Menghitung objek dan menyelesaikan penjumlahan sederhana.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Hitung Apel di Keranjang',
+                'instruksi' => 'Hitung jumlah 2 apel + 3 apel.',
+                'data_soal' => [
+                    'pertanyaan' => '2 + 3 = ?',
+                    'opsi' => [4, 5, 6],
+                ],
+                'jawaban_benar' => ['hasil' => 5],
+            ],
+            [
+                'jenis' => 'word_builder',
+                'nama' => 'Word Builder',
+                'deskripsi' => 'Mengenali huruf dan menyusun kata atau kalimat.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Susun Kata BUKU',
+                'instruksi' => 'Susun huruf acak menjadi kata BUKU.',
+                'data_soal' => [
+                    'huruf_acak' => ['U', 'B', 'K', 'U'],
+                ],
+                'jawaban_benar' => ['kata' => 'BUKU'],
+            ],
+            [
+                'jenis' => 'story_sequence',
+                'nama' => 'Story Sequence',
+                'deskripsi' => 'Menyusun gambar berdasarkan urutan cerita.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Urutan Kegiatan Pagi',
+                'instruksi' => 'Urutkan kegiatan pagi dari awal sampai akhir.',
+                'data_soal' => [
+                    'kartu' => ['sarapan', 'bangun', 'mandi'],
+                ],
+                'jawaban_benar' => ['bangun', 'mandi', 'sarapan'],
+            ],
+            [
+                'jenis' => 'memory_challenge',
+                'nama' => 'Memory Challenge',
+                'deskripsi' => 'Mengingat dan mencocokkan pasangan kartu.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Pasangan Kartu Hewan',
+                'instruksi' => 'Cocokkan pasangan hewan yang sama.',
+                'data_soal' => [
+                    'kartu' => ['kucing', 'anjing', 'kucing', 'anjing'],
+                ],
+                'jawaban_benar' => ['pasangan_1' => 'kucing', 'pasangan_2' => 'anjing'],
+            ],
+            [
+                'jenis' => 'daily_life_mission',
+                'nama' => 'Daily Life Mission',
+                'deskripsi' => 'Menyelesaikan tantangan berdasarkan situasi kehidupan sehari-hari.',
+                'tingkat_kesulitan' => 'dasar',
+                'judul' => 'Sebelum Makan Harus Apa?',
+                'instruksi' => 'Pilih tindakan yang tepat sebelum makan.',
+                'data_soal' => [
+                    'situasi' => 'Tangan kotor setelah bermain di taman, lalu ingin makan.',
+                    'pilihan' => ['cuci_tangan', 'langsung_makan', 'tidur'],
+                ],
+                'jawaban_benar' => ['pilihan' => 'cuci_tangan'],
+            ],
+        ];
+
+        foreach ($daftarAktivitas as $item) {
+            $aktivitas = AktivitasGamifikasi::firstOrCreate(
+                ['jenis' => $item['jenis']],
+                [
+                    'nama' => $item['nama'],
+                    'deskripsi' => $item['deskripsi'],
+                    'tingkat_kesulitan' => $item['tingkat_kesulitan'],
+                    'is_aktif' => true,
+                ]
+            );
+
+            if ($aktivitas->tantangan()->count() === 0) {
+                TantanganGamifikasi::create([
+                    'aktivitas_gamifikasi_id' => $aktivitas->id,
+                    'guru_id' => $guru1->id,
+                    'judul' => $item['judul'],
+                    'instruksi' => $item['instruksi'],
+                    'tingkat_kesulitan' => 'dasar',
+                    'data_soal' => $item['data_soal'],
+                    'jawaban_benar' => $item['jawaban_benar'],
+                    'poin_dasar' => 20,
+                    'urutan' => 1,
+                    'is_aktif' => true,
+                ]);
+            }
+        }
+
+        // 13. BADGE GAMIFIKASI
+        Badge::firstOrCreate(
+            ['nama' => 'Pemula Hebat'],
+            [
+                'deskripsi' => 'Berhasil menyelesaikan 1 tantangan gamifikasi.',
+                'ikon' => 'star',
+                'syarat_jenis' => 'jumlah_selesai',
+                'syarat_nilai' => 1,
+                'poin_bonus' => 10,
+            ]
+        );
+
+        Badge::firstOrCreate(
+            ['nama' => 'Kolektor Poin'],
+            [
+                'deskripsi' => 'Berhasil mengumpulkan minimal 50 poin gamifikasi.',
+                'ikon' => 'trophy',
+                'syarat_jenis' => 'total_poin',
+                'syarat_nilai' => 50,
+                'poin_bonus' => 15,
+            ]
+        );
+
+        Badge::firstOrCreate(
+            ['nama' => 'Juara Sempurna'],
+            [
+                'deskripsi' => 'Mendapatkan skor 100 sebanyak 2 kali.',
+                'ikon' => 'crown',
+                'syarat_jenis' => 'skor_sempurna',
+                'syarat_nilai' => 2,
+                'poin_bonus' => 25,
+            ]
+        );
+
+        // 14. CONTOH PERMAINAN PERTAMA SISWA 1
+        if ($siswa1->riwayatPermainan()->count() === 0) {
+            $tantanganPertama = TantanganGamifikasi::first();
+            if ($tantanganPertama) {
+                app(GamifikasiService::class)->prosesPermainan(
+                    $siswa1,
+                    $tantanganPertama,
+                    $tantanganPertama->jawaban_benar,
+                    25
+                );
+            }
         }
     }
 }
