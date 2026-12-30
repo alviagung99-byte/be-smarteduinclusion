@@ -67,6 +67,16 @@
 			"type": "string"
 		},
 		{
+			"key": "latihan_soal_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "hasil_latihan_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
 			"key": "pesan_id",
 			"value": "1",
 			"type": "string"
@@ -1754,6 +1764,271 @@
 								"pesan",
 								"detail",
 								"{{detail_pesan_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Latihan Soal",
+			"item": [
+				{
+					"name": "List Latihan Soal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal"
+							],
+							"query": [
+								{
+									"key": "materi_id",
+									"value": "{{materi_id}}",
+									"description": "Opsional: filter berdasarkan materi",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Latihan Soal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal/{{latihan_soal_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal",
+								"{{latihan_soal_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Latihan Soal (Guru)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"materi_id\": {{materi_id}},\n    \"pertanyaan\": \"Berapa hasil dari 2 + 1?\",\n    \"urutan\": 1,\n    \"poin\": 20,\n    \"pilihan_jawaban\": [\n        {\n            \"teks_pilihan\": \"2\",\n            \"is_benar\": false\n        },\n        {\n            \"teks_pilihan\": \"3\",\n            \"is_benar\": true\n        },\n        {\n            \"teks_pilihan\": \"4\",\n            \"is_benar\": false\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal"
+							]
+						},
+						"description": "Khusus Guru. Pilihan jawaban minimal 3 dan maksimal 4 opsi dengan tepat 1 jawaban benar."
+					}
+				},
+				{
+					"name": "Update Latihan Soal (Guru)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"pertanyaan\": \"Berapa hasil dari 2 + 2?\",\n    \"urutan\": 1,\n    \"poin\": 25,\n    \"pilihan_jawaban\": [\n        {\n            \"teks_pilihan\": \"3\",\n            \"is_benar\": false\n        },\n        {\n            \"teks_pilihan\": \"4\",\n            \"is_benar\": true\n        },\n        {\n            \"teks_pilihan\": \"5\",\n            \"is_benar\": false\n        },\n        {\n            \"teks_pilihan\": \"6\",\n            \"is_benar\": false\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal/{{latihan_soal_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal",
+								"{{latihan_soal_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Latihan Soal (Guru)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal/{{latihan_soal_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal",
+								"{{latihan_soal_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Pengerjaan Latihan & Hasil Nilai",
+			"item": [
+				{
+					"name": "Kerjakan Latihan (Siswa)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"materi_id\": {{materi_id}},\n    \"jawaban\": [\n        {\n            \"latihan_soal_id\": 1,\n            \"pilihan_jawaban_id\": 2\n        },\n        {\n            \"latihan_soal_id\": 2,\n            \"pilihan_jawaban_id\": 5\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/latihan-soal/kerjakan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"latihan-soal",
+								"kerjakan"
+							]
+						},
+						"description": "Khusus Siswa. Sistem otomatis menghitung poin yang didapat dan nilai akhir (0-100)."
+					}
+				},
+				{
+					"name": "List Hasil Latihan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/hasil-latihan",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"hasil-latihan"
+							],
+							"query": [
+								{
+									"key": "siswa_id",
+									"value": "{{siswa_id}}",
+									"description": "Opsional: filter berdasarkan siswa",
+									"disabled": true
+								},
+								{
+									"key": "materi_id",
+									"value": "{{materi_id}}",
+									"description": "Opsional: filter berdasarkan materi",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Detail Hasil Latihan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/hasil-latihan/{{hasil_latihan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"hasil-latihan",
+								"{{hasil_latihan_id}}"
 							]
 						}
 					}

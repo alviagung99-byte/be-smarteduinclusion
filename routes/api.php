@@ -3,10 +3,12 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\KelasController;
+use App\Http\Controllers\LatihanSoalController;
 use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\ModulController;
 use App\Http\Controllers\OrangTuaController;
+use App\Http\Controllers\PengerjaanLatihanController;
 use App\Http\Controllers\PesanController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\StaffTuController;
@@ -49,6 +51,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('materi', [MateriController::class, 'index']);
     Route::get('materi/{materi}', [MateriController::class, 'show']);
 
+    // LATIHAN SOAL (SEMUA USER LOGIN BISA MELIHAT)
+    Route::get('latihan-soal', [LatihanSoalController::class, 'index']);
+    Route::get('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'show']);
+
+    // PENGERJAAN LATIHAN & HASIL NILAI
+    Route::post('latihan-soal/kerjakan', [PengerjaanLatihanController::class, 'store']);
+    Route::get('hasil-latihan', [PengerjaanLatihanController::class, 'index']);
+    Route::get('hasil-latihan/{hasil_latihan}', [PengerjaanLatihanController::class, 'show']);
+
     // MANAJEMEN MODUL, MATERI & LEVEL SISWA (HANYA GURU)
     Route::middleware('guru')->group(function () {
         Route::patch('siswa/{siswa}/level', [SiswaController::class, 'updateLevel']);
@@ -62,6 +73,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('materi/{materi}', [MateriController::class, 'update']);
         Route::patch('materi/{materi}', [MateriController::class, 'update']);
         Route::delete('materi/{materi}', [MateriController::class, 'destroy']);
+
+        Route::post('latihan-soal', [LatihanSoalController::class, 'store']);
+        Route::put('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'update']);
+        Route::patch('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'update']);
+        Route::delete('latihan-soal/{latihan_soal}', [LatihanSoalController::class, 'destroy']);
     });
 
     // KOMUNIKASI ORANG TUA & GURU (PESAN & DETAIL PESAN)

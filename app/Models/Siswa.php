@@ -44,4 +44,9 @@ class Siswa extends Model
     {
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }
+
+    public function hasilLatihan()
+    {
+        return $this->hasMany(HasilLatihan::class);
+    }
 }

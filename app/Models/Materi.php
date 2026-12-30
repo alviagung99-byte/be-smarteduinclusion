@@ -34,4 +34,9 @@ class Materi extends Model
     {
         return $this->belongsTo(Modul::class);
     }
+
+    public function latihanSoal()
+    {
+        return $this->hasMany(LatihanSoal::class)->orderBy('urutan');
+    }
 }

@@ -12,7 +12,7 @@ class ModulController extends Controller
 {
     public function index()
     {
-        $data = Modul::with(['guru:id,nama_lengkap,mata_pelajaran', 'mataPelajaran:kode_mapel,nama_mapel'])->get();
+        $data = Modul::with(['guru:id,nama_lengkap', 'mataPelajaran:kode_mapel,nama_mapel'])->get();
 
         return response()->json([
             'data' => $data,
